@@ -1,1 +1,1 @@
-Welcome to the Genome2D wiki!
+# Where to start: #
