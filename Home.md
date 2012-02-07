@@ -11,7 +11,30 @@ Genome2D uses AS3Signals library from Robert Penner instead of Flash events mode
 
 ## Getting Started: ##
 
-There is one main class in Genome2D and its name is Genome2D, at the moment its a singleton as there is no valid reason to have multiple instances of Genome2D running. Initialization of Genome2D is as simple as these 2 lines:
+* **Genome2D** is the main class behind everything, at the moment its a singleton as there is no valid reason to have multiple instances of Genome2D running. Initialization of Genome2D is as simple as these 2 lines:
 
-`Genome2D.getInstance().onInitialized.addOnce(onGenomeInitialized);`
-`Genome2D.getInstance().init(stage, G2DStage3DContext);`
+        Genome2D.getInstance().onInitialized.addOnce(onGenomeInitialized);
+        Genome2D.getInstance().init(stage, G2DStage3DContext);
+
+* **G2DNode** is a rendergraph node class, you create and insert instances of this class into the render list, working with them is pretty similar to Flash native display list
+
+* **G2DComponent** is an abstract component class you actually don't create instances of this class but all components need to inherit this class
+    * **G2DRenderable** is an abstract renderable component class, all the renderable components inherit this class and if you plan on creating a component that will override render you should inherit from this class, G2DNode can't have more than one G2DRenderable component attached to it
+
+        * **G2DSprite** a simple renderable component that renders a G2DTexture instance specified
+        * **G2DMovieClip** renderable component that renders sequence of G2DTextureAtlas subtextures in specified speed and order that can be defined and changed at runtime
+
+This is just very limited list of components that Genome2D offers just to illustrate the architecture for other components check docs and examples.
+
+For your assets to be rendered in Genome2D you need to convert them to bitmaps and then create textures. This is a different approach than in traditional display list and it has to do with how GPU model works. Its preferable to have your asset textures ready at initialization as invalidating textures during runtime may be taxing.
+
+* **G2DTexture** handling manipulation of a single texture, it may be a sole texture or a sub texture of parent texture atlas
+
+* **G2DTextureAtlas** handling texture atlas which refers to one or more textures it contains
+
+Its preferable to use texture atlases where possible, simply put multiple assets inside a single atlas source as it will only upload a single GPU texture and speeds up rendering as Genome2D can batch draw calls internally.
+
+* **G2DCamera** last but not least this is a component handling actual view into the scene, you always need atleast one camera inside render graph to be able to see anything
+
+Examples can be found here https://github.com/pshtif/Genome2D
+Documentation can be found here https://www.flash-core.com/g2d/doc
