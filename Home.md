@@ -13,5 +13,5 @@ Genome2D uses AS3Signals library from Robert Penner instead of Flash events mode
 
 There is one main class in Genome2D and its name is Genome2D, at the moment its a singleton as there is no valid reason to have multiple instances of Genome2D running. Initialization of Genome2D is as simple as these 2 lines:
 
-``Genome2D.getInstance().onInitialized.addOnce(onGenomeInitialized);
-Genome2D.getInstance().init(stage, G2DStage3DContext);``
+``Genome2D.getInstance().onInitialized.addOnce(onGenomeInitialized);``
+``Genome2D.getInstance().init(stage, G2DStage3DContext);``
