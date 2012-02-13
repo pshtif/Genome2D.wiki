@@ -36,6 +36,6 @@ Its preferable to use texture atlases where possible, simply put multiple assets
 
 * **G2DCamera** last but not least this is a component handling actual view into the scene, you always need atleast one camera inside render graph to be able to see anything
 
-Examples can be found here https://github.com/pshtif/Genome2D
+Examples can be found here http://github.com/pshtif/Genome2D
 
-Documentation can be found here https://www.flash-core.com/g2d/doc
+Documentation can be found here http://www.flash-core.com/g2d/doc
